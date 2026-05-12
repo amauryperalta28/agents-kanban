@@ -1,4 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Agents Kanban
+
+A Trello-style Kanban board for managing AI agent tasks, with **filesystem-based persistence** — no database required.
+
+## Features
+
+- **Boards** → folders on disk
+- **Columns** → subfolders with numeric ordering (`01-Todo`, `02-In_Progress`)
+- **Tasks** → subfolders with `task.md` (content) + `task.meta.json` (metadata)
+- **Drag & Drop** between columns via dnd-kit
+- **Markdown editor** with live preview
+- **Movement history** tracked per task
+- **Configurable workspace** directory from the UI
+
+## Quick Start
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000), go to **Settings**, and set your workspace path (e.g. `/Users/you/workspace`).
+
+## Filesystem Layout
+
+```
+{workspace}/
+└── Board_Name/
+    ├── 01-Todo/
+    │   └── Task_Name/
+    │       ├── task.md          ← editable content (title, description, prompt)
+    │       ├── task.meta.json   ← metadata (status, dates, movement history)
+    │       └── notes.md         ← additional files
+    └── 02-In_Progress/
+```
+
+## Stack
+
+- **Next.js 16** (App Router) — full-stack
+- **Tailwind CSS v4** — styling
+- **dnd-kit** — drag & drop
+- **react-markdown** — markdown rendering
+- **zod** — API validation
+- Filesystem only — no database
 
 ## Getting Started
 
