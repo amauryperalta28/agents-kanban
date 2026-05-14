@@ -50,3 +50,8 @@ export function writeTaskFile(taskId: string, fileName: string, content: string)
   const { boardSlug, columnSlug, taskSlug } = parseTaskId(taskId);
   taskRepo.writeTaskFile(boardSlug, columnSlug, taskSlug, fileName, content);
 }
+
+export function attachPromptImprovement(taskId: string, content: string): string {
+  const { boardSlug, columnSlug, taskSlug } = parseTaskId(taskId);
+  return taskRepo.attachPromptImprovement(boardSlug, columnSlug, taskSlug, content);
+}

@@ -662,6 +662,44 @@ curl -X PUT 'http://localhost:3000/api/tasks/task-002/files/notes.md' \
 
 ---
 
+### POST /api/tasks/[taskId]/attach-prompt-improvement
+
+**Descripción:** Permite a un agente attachar un archivo de mejora del prompt a una tarea. El archivo se guarda como `prompt-improvement.md` en la carpeta de la tarea.
+
+**Parámetros de ruta:**
+- `taskId`: ID de la tarea
+
+**Body (JSON):**
+```json
+{
+  "content": "Contenido de la mejora del prompt"
+}
+```
+
+**Ejemplo cURL:**
+```bash
+curl -X POST 'http://localhost:3000/api/tasks/task-002/attach-prompt-improvement' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "content": "# Mejora del Prompt\n\nSugerencias para mejorar el prompt de esta tarea..."
+  }'
+```
+
+**Respuesta exitosa (201):**
+```json
+{
+  "ok": true,
+  "fileName": "prompt-improvement.md"
+}
+```
+
+**Posibles errores:**
+- 400: Contenido inválido
+- 404: Tarea no encontrada
+- 500: Error interno del servidor
+
+---
+
 ## Flujos Comunes
 
 ### 1. Crear un tablero Kanban completo
