@@ -288,6 +288,26 @@ Content-Type: application/json
 
 **Uso:** Endpoint especializado para que agentes sugieran mejoras al prompt de una tarea. El archivo se guarda automáticamente como `prompt-improvement.md`
 
+### Adjuntar propuesta de tarea
+```http
+POST /api/tasks/{taskId}/attach-proposal
+Content-Type: application/json
+
+{
+  "content": "Contenido de la propuesta"
+}
+```
+
+**Respuesta (201):**
+```json
+{
+  "ok": true,
+  "fileName": "proposal.md"
+}
+```
+
+**Uso:** Endpoint especializado para que agentes adjunten una propuesta de solución antes de implementar. El archivo se guarda automáticamente como `proposal.md` y debe incluir el checklist de pasos y el preview del código a modificar o agregar
+
 ---
 
 ## Patrones de Uso para Agentes
@@ -321,6 +341,14 @@ Content-Type: application/json
 ```
 1. GET /api/tasks/{taskId} → Leer tarea y su prompt
 2. POST /api/tasks/{taskId}/attach-prompt-improvement → Sugerir mejora
+```
+
+### Patrón 5: Proponer solución antes de implementar
+```
+1. GET /api/tasks/{taskId} → Leer tarea y su prompt
+2. POST /api/tasks/{taskId}/attach-proposal → Adjuntar propuesta con checklist y preview de código
+3. (Esperar aprobación si aplica)
+4. POST /api/tasks/{taskId}/move → Mover a "In Progress" tras aprobación
 ```
 
 ---
