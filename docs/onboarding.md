@@ -662,6 +662,44 @@ curl -X PUT 'http://localhost:3000/api/tasks/task-002/files/notes.md' \
 
 ---
 
+### POST /api/tasks/[taskId]/attach-proposal
+
+**Descripción:** Permite a un agente attachar un archivo de propuesta de la tarea a realizar. El archivo se guarda como `proposal.md` en la carpeta de la tarea. Debe incluir el checklist de pasos a seguir y el preview del código a modificar o agregar.
+
+**Parámetros de ruta:**
+- `taskId`: ID de la tarea
+
+**Body (JSON):**
+```json
+{
+  "content": "Contenido de la propuesta"
+}
+```
+
+**Ejemplo cURL:**
+```bash
+curl -X POST 'http://localhost:3000/api/tasks/task-002/attach-proposal' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "content": "# Propuesta\n\n## Checklist\n- [ ] Paso 1\n- [ ] Paso 2\n\n## Preview del código\n```ts\n// código a agregar\n```"
+  }'
+```
+
+**Respuesta exitosa (201):**
+```json
+{
+  "ok": true,
+  "fileName": "proposal.md"
+}
+```
+
+**Posibles errores:**
+- 400: Contenido inválido
+- 404: Tarea no encontrada
+- 500: Error interno del servidor
+
+---
+
 ### POST /api/tasks/[taskId]/attach-prompt-improvement
 
 **Descripción:** Permite a un agente attachar un archivo de mejora del prompt a una tarea. El archivo se guarda como `prompt-improvement.md` en la carpeta de la tarea.

@@ -55,3 +55,8 @@ export function attachPromptImprovement(taskId: string, content: string): string
   const { boardSlug, columnSlug, taskSlug } = parseTaskId(taskId);
   return taskRepo.attachPromptImprovement(boardSlug, columnSlug, taskSlug, content);
 }
+
+export function attachProposal(taskId: string, content: string): string {
+  const { boardSlug, columnSlug, taskSlug } = parseTaskId(taskId);
+  return taskRepo.attachProposal(boardSlug, columnSlug, taskSlug, content);
+}

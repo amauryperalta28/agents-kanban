@@ -246,6 +246,26 @@ export function attachPromptImprovement(
   return fileName;
 }
 
+export function attachProposal(
+  boardSlug: string,
+  columnSlug: string,
+  taskSlug: string,
+  content: string,
+): string {
+  const fileName = 'proposal.md';
+  const taskPath = getTaskPath(boardSlug, columnSlug, taskSlug);
+  if (!fs.existsSync(taskPath)) throw new NotFoundError(`Task "${taskSlug}" not found`);
+  const filePath = path.join(taskPath, fileName);
+
+  fs.writeFileSync(filePath, content, 'utf-8');
+
+  const meta = readMeta(taskPath);
+  meta.updatedAt = new Date().toISOString();
+  writeMeta(taskPath, meta);
+
+  return fileName;
+}
+
 function assertFileInTask(filePath: string, taskPath: string): void {
   const normalized = path.resolve(filePath);
   const normalizedTask = path.resolve(taskPath);
