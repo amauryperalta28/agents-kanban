@@ -37,8 +37,9 @@ Abre [http://localhost:3000](http://localhost:3000). La primera vez, entra en [S
 
 1. Crea una rama desde `main` actualizado: `git switch main && git pull` y luego `git switch -c mi-cambio`.
 2. Corre el proyecto con `npm install` y `npm run dev` (ver [Cómo correr el proyecto](#cómo-correr-el-proyecto)).
-3. Publica la rama: `git push -u origin mi-cambio`.
-4. Abre un Pull Request en GitHub contra `main`.
+3. Revisa el código con `npm run lint`.
+4. Publica la rama: `git push -u origin mi-cambio`.
+5. Abre un Pull Request en GitHub contra `main`.
 
 ## Filesystem Layout
 
