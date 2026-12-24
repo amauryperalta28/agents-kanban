@@ -17,6 +17,9 @@ export function validateName(name: string): void {
   if (DOTS_ONLY.test(name.trim())) {
     throw new ValidationError('Name cannot consist only of dots');
   }
+  if (name.trim().endsWith('.')) {
+    throw new ValidationError('Name cannot end with a dot');
+  }
   if (name.trim().length > 200) {
     throw new ValidationError('Name is too long (max 200 characters)');
   }
