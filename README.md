@@ -12,14 +12,26 @@ A Trello-style Kanban board for managing AI agent tasks, with **filesystem-based
 - **Movement history** tracked per task
 - **Configurable workspace** directory from the UI
 
-## Quick Start
+## Cómo correr el proyecto
+
+### Requisitos
+
+- Node.js 20.x (20.9 o superior)
+- npm 10.x
+
+### Instalar dependencias
 
 ```bash
 npm install
+```
+
+### Levantar en local
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), go to **Settings**, and set your workspace path (e.g. `/Users/you/workspace`).
+Abre [http://localhost:3000](http://localhost:3000). La primera vez, entra en [Settings](http://localhost:3000/settings) y define la ruta absoluta donde se guardarán los datos (ej: `/Users/you/workspace`).
 
 ## Filesystem Layout
 
@@ -42,26 +54,6 @@ Open [http://localhost:3000](http://localhost:3000), go to **Settings**, and set
 - **react-markdown** — markdown rendering
 - **zod** — API validation
 - Filesystem only — no database
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
 
